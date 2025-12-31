@@ -11,6 +11,10 @@ const client = new Client({
 
 const TWITTER_REGEX = /(https?:\/\/)?(www\.)?(x|twitter)\.com\/\S+/gi;
 
+client.once("clientReady", () => {
+  console.log(`Logged in as ${client.user.tag}`);
+});
+
 client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
 
@@ -21,9 +25,6 @@ client.on("messageCreate", async (message) => {
   const convertedLinks = matches.map(link =>
     link.replace(/(x|twitter)\.com/i, "vxtwitter.com")
   );
-
-  // Avoid reposting if already vxtwitter
-  if (convertedLinks.every(l => l.includes("vxtwitter.com"))) return;
 
   await message.reply(
     convertedLinks.join("\n")
